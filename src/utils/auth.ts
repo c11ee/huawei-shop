@@ -1,0 +1,73 @@
+import Cookies from "js-cookie";
+import { useUserStoreHook } from "@/store/modules/user";
+import { storageLocal, isString, isIncludeAllChildren } from "@pureadmin/utils";
+import { type TokenResult } from "@/api/types/user";
+
+export const userKey = "user-info";
+export const permissionKey = "user-permission";
+export const TokenKey = "authorized-token";
+/**
+ * 通过`multiple-tabs`是否在`cookie`中，判断用户是否已经登录系统，
+ * 从而支持多标签页打开已经登录的系统后无需再登录。
+ * 浏览器完全关闭后`multiple-tabs`将自动从`cookie`中销毁，
+ * 再次打开浏览器需要重新登录系统
+ * */
+export const multipleTabsKey = "multiple-tabs";
+
+/** 获取`token` */
+export function getToken(): TokenResult {
+  const tokenInfo = Cookies.get(TokenKey);
+  return tokenInfo ? JSON.parse(tokenInfo) || null : null;
+}
+
+/**
+ * @description 设置`token`以及一些必要信息并采用无感刷新`token`方案
+ * 无感刷新：后端返回`accessToken`（访问接口使用的`token`）、`refreshToken`（用于调用刷新`accessToken`的接口时所需的`token`，`refreshToken`的过期时间（比如30天）应大于`accessToken`的过期时间（比如2小时））、`expires`（`accessToken`的过期时间）
+ * 将`accessToken`、`expires`、`refreshToken`这三条信息放在key值为authorized-token的cookie里（过期自动销毁）
+ */
+export function setToken(data: TokenResult) {
+  const { refresh_expires_at } = data;
+  const { isRemembered, loginDay } = useUserStoreHook();
+  const cookieString = JSON.stringify(data);
+
+  // cookie 的存活时间取长期 token 的过期时间，
+  // 避免使用短期 token 的过期时间导致 refresh_token 被一起销毁
+  Cookies.set(TokenKey, cookieString, {
+    expires: new Date(refresh_expires_at * 1000)
+  });
+
+  Cookies.set(
+    multipleTabsKey,
+    "true",
+    isRemembered
+      ? {
+          expires: loginDay
+        }
+      : {}
+  );
+}
+
+/** 删除`token`以及key值为`user-info`的localStorage信息 */
+export function removeToken() {
+  Cookies.remove(TokenKey);
+  Cookies.remove(multipleTabsKey);
+  storageLocal().removeItem(userKey);
+}
+
+/** 格式化token（jwt格式） */
+export const formatToken = (token: string): string => {
+  return "Bearer " + token;
+};
+
+/** 是否有按钮级别的权限（根据登录接口返回的`button_permissions`字段进行判断）*/
+export const hasPerms = (value: string | Array<string>): boolean => {
+  if (!value) return false;
+  const allPerms = "*:*:*";
+  const { permissions } = useUserStoreHook();
+  if (!permissions) return false;
+  if (permissions.length === 1 && permissions[0] === allPerms) return true;
+  const isAuths = isString(value)
+    ? permissions.includes(value)
+    : isIncludeAllChildren(value, permissions);
+  return isAuths ? true : false;
+};
