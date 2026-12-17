@@ -52,3 +52,31 @@ export const updateStaffStatus = (ids: string, status: 0 | 1) => {
     data: { ids, status }
   });
 };
+
+/** 员工新增/修改请求数据 */
+export type StaffPayload = {
+  username: string;
+  contact_phone: string;
+  /** 角色 ID，必须是当前店铺下的角色 */
+  role_id: number;
+  /** 登录密码，新增必填，修改时可不传表示不修改 */
+  password?: string;
+  status: 0 | 1;
+};
+
+/** 新增员工 */
+export const createStaff = (data: StaffPayload) => {
+  return http.request<ApiResponse<[]>>("post", "/shop/v1/user", { data });
+};
+
+/** 修改员工 */
+export const updateStaff = (id: number, data: StaffPayload) => {
+  return http.request<ApiResponse<[]>>("put", `/shop/v1/user/${id}`, {
+    data
+  });
+};
+
+/** 删除员工 */
+export const deleteStaff = (id: number) => {
+  return http.request<ApiResponse<[]>>("delete", `/shop/v1/user/${id}`);
+};
