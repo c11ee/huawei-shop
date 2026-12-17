@@ -14,28 +14,30 @@ export type Role = {
 } & Timestamped;
 
 /** 获取角色列表（keyword 可选，后端模糊搜索 name / description） */
-export const getRoles = (params: ListParams<{ keyword: string }>) => {
+export const getRoles = (
+  params: ListParams<{ keyword: string; shop_id?: number }>
+) => {
   if (params.keyword?.trim()) {
     params.keyword = params.keyword.trim();
   }
-  return http.request<PageData<Role[]>>("get", "/v1/role", {
+  return http.request<PageData<Role[]>>("get", "/shop/v1/role", {
     params
   });
 };
 
 /** 添加角色 */
 export const createRole = (data: object) => {
-  return http.request<ApiResponse<[]>>("post", "/v1/role", { data });
+  return http.request<ApiResponse<[]>>("post", "/shop/v1/role", { data });
 };
 
 /** 更新角色 */
 export const updateRole = (id: number, data: object) => {
-  return http.request<ApiResponse<[]>>("put", `/v1/role/${id}`, { data });
+  return http.request<ApiResponse<[]>>("put", `/shop/v1/role/${id}`, { data });
 };
 
 /** 删除角色 */
 export const deleteRole = (id: number) => {
-  return http.request<ApiResponse<null>>("delete", "/v1/role", {
+  return http.request<ApiResponse<null>>("delete", "/shop/v1/role", {
     data: { ids: String(id) }
   });
 };

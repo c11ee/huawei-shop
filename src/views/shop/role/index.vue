@@ -195,11 +195,14 @@ import XVirtualTable from "@/components/XVirtualTable/index.vue";
 import XPopperProxy from "@/components/XPopperProxy/index.vue";
 import { addDialog, closeDialog } from "@/components/ReDialog";
 import RoleForm from "./RoleForm.vue";
+import { useUserStoreHook } from "@/store/modules/user";
 import Close from "~icons/ep/close";
 import Check from "~icons/ep/check";
 import { useResizeObserver } from "@vueuse/core";
 
 defineOptions({ name: "ShopRoles" });
+
+const userStore = useUserStoreHook();
 
 // --- 静态常量配置 ---
 const TREE_PROPS = { value: "id", label: "name", children: "children" };
@@ -275,7 +278,10 @@ const buildTreeMaps = (nodes: Permission[]) => {
 const fetchRoles = async () => {
   loading.value = true;
   try {
-    const res = await getRoles(listParams.value);
+    const res = await getRoles({
+      ...listParams.value,
+      shop_id: userStore.userInfo?.shop_id ?? undefined
+    });
     if (res.code === 200) {
       roleList.value = res.data;
       listParams.value.total = res.total;
@@ -475,6 +481,8 @@ const handleSave = async () => {
       name: curRow.value.name,
       description: curRow.value.description,
       status: curRow.value.status,
+      guard_name: "shop",
+      shop_id: userStore.userInfo?.shop_id ?? null,
       permission_ids: treeRef.value!.getCheckedKeys()
     });
     if (res.code === 200) {

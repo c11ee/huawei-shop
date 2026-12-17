@@ -26,5 +26,5 @@ export type Permission = {
 
 /** 获取权限列表：商家端固定返回 shop 归属端的权限树 */
 export const getPermissions = () => {
-  return http.request<ApiResponse<Permission[]>>("get", "/v1/permissions");
+  return http.request<ApiResponse<Permission[]>>("get", "/shop/v1/permissions");
 };

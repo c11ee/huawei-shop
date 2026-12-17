@@ -77,10 +77,10 @@ class PureHttp {
           PureHttp.initConfig.beforeRequestCallback(config);
           return config;
         }
-        // 增加前缀（`401`重试时`url`已带前缀，无需重复拼接）
+        // 拼接完整地址（`url` 自带 /shop、/admin 等归属端前缀；`401` 重试时已拼过，无需重复）
         if (!config.isRetry) {
           config.url =
-            import.meta.env.VITE_API_BASE_URL + "shop" + config.url;
+            import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, "") + config.url;
         }
 
         // 刷新token接口，其 Authorization 已由 refreshTokenApi 传入 refresh_token

@@ -42,6 +42,7 @@ import { ref, reactive } from "vue";
 import type { FormInstance, FormRules } from "element-plus";
 import type { Role, RoleStatus } from "@/api/role";
 import type { Permission } from "@/api/permission";
+import { useUserStoreHook } from "@/store/modules/user";
 
 interface Props {
   /** 权限树数据 */
@@ -64,7 +65,9 @@ const formData = reactive({
   status: (props.row?.status ?? 1) as RoleStatus,
   permission_ids: props.row?.permission_ids ?? [],
   /** 商家端角色固定归属店铺权限 */
-  guard_name: "shop"
+  guard_name: "shop",
+  /** 角色归属店铺 */
+  shop_id: useUserStoreHook().userInfo?.shop_id ?? null
 });
 
 const rules: FormRules = {

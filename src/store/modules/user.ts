@@ -102,6 +102,7 @@ export const useUserStore = defineStore("pure-user", {
             this.SET_AVATAR("");
             this.SET_USERNAME(data.data.username);
             this.SET_NICKNAME(data.data.shop_name ?? data.data.username);
+            this.SET_USERINFO(data.data);
             storageLocal().setItem(userKey, data.data);
             resolve(data.data);
           })

@@ -4,7 +4,7 @@ import { http } from "@/utils/http";
 export const getColumnsPreference = (key: string) => {
   return http.request<ApiResponse<Column[]>>(
     "get",
-    "/v1/common/user-column-preference/" + key
+    "/admin/v1/common/user-column-preference/" + key
   );
 };
 
@@ -15,7 +15,7 @@ export const setColumnsPreference = (data: {
 }) => {
   return http.request<ApiResponse<[]>>(
     "post",
-    "/v1/common/user-column-preference",
+    "/admin/v1/common/user-column-preference",
     {
       data
     }
