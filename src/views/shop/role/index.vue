@@ -6,7 +6,7 @@
           :inline="true"
           :model="listParams"
           class="demo-form-inline"
-          @submit.native.prevent
+          @submit.prevent
         >
           <el-form-item class="mb-0!">
             <el-input
@@ -192,6 +192,7 @@ import {
 } from "@/api/role";
 import { getPermissions, type Permission } from "@/api/permission";
 import XVirtualTable from "@/components/XVirtualTable/index.vue";
+import { DEFAULT_PAGE_LIMIT } from "@/config/pagination";
 import XPopperProxy from "@/components/XPopperProxy/index.vue";
 import { addDialog, closeDialog } from "@/components/ReDialog";
 import RoleForm from "./RoleForm.vue";
@@ -244,7 +245,7 @@ const curRow = ref<Role | null>(null);
 
 const listParams = ref({
   page: 1,
-  limit: 100,
+  limit: DEFAULT_PAGE_LIMIT,
   total: 0,
   keyword: ""
 });
