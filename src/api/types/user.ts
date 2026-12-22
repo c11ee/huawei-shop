@@ -16,6 +16,9 @@ export type UserInfo = {
   id: number;
   user_type: "shop";
   username: string;
+  contact_phone: string;
+  /** 所属角色 ID，主账号为 0 */
+  role_id: number;
   /** 所属店铺 ID */
   shop_id: number | null;
   /** 所属店铺名称 */

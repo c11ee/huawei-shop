@@ -45,6 +45,26 @@ export default [
       }
     ]
   },
+  // 个人信息（登录者本人编辑，不显示在菜单）
+  {
+    path: "/shop/profile",
+    component: Layout,
+    meta: {
+      title: "个人信息",
+      showLink: false
+    },
+    children: [
+      {
+        path: "",
+        name: "ShopProfile",
+        component: () => import("@/views/shop/profile/index.vue"),
+        meta: {
+          title: "个人信息",
+          showLink: false
+        }
+      }
+    ]
+  },
   // 商品添加/编辑（从商品列表页进入，不显示在菜单）
   {
     path: "/shop/product/product-form",
