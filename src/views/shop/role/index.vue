@@ -61,7 +61,10 @@
               @pagination-change="handlePaginationChange"
             >
               <template #status-default="{ row }">
-                <el-tag :type="row.status === 1 ? 'success' : 'info'" effect="plain">
+                <el-tag
+                  :type="row.status === 1 ? 'success' : 'info'"
+                  effect="plain"
+                >
                   {{ row.status === 1 ? "启用" : "禁用" }}
                 </el-tag>
               </template>
@@ -279,10 +282,7 @@ const buildTreeMaps = (nodes: Permission[]) => {
 const fetchRoles = async () => {
   loading.value = true;
   try {
-    const res = await getRoles({
-      ...listParams.value,
-      shop_id: userStore.userInfo?.shop_id ?? undefined
-    });
+    const res = await getRoles(listParams.value);
     if (res.code === 200) {
       roleList.value = res.data;
       listParams.value.total = res.total;
@@ -483,7 +483,6 @@ const handleSave = async () => {
       description: curRow.value.description,
       status: curRow.value.status,
       guard_name: "shop",
-      shop_id: userStore.userInfo?.shop_id ?? null,
       permission_ids: treeRef.value!.getCheckedKeys()
     });
     if (res.code === 200) {
