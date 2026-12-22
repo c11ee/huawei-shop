@@ -11,6 +11,29 @@ export type TokenResult = {
   refresh_expires_at: number;
 };
 
+/** 店铺基本信息 */
+export type ShopInfo = {
+  id: number;
+  /** 店铺名称 */
+  shop_name: string;
+  /** 店铺简介 */
+  shop_intro: string;
+  /** 店铺 Logo 图片地址 */
+  shop_logo: string;
+  /** 省份 ID（sys_area） */
+  province_id: number;
+  /** 城市 ID（sys_area） */
+  city_id: number;
+  /** 区县 ID（sys_area） */
+  district_id: number;
+  /** 乡镇/街道 ID（sys_area），无则为 0 */
+  township_id: number;
+  /** 详细地址 */
+  address: string;
+  /** 店铺联系电话 */
+  contact_phone: string;
+};
+
 /** 当前登录的商家账号信息 */
 export type UserInfo = {
   id: number;
@@ -23,6 +46,8 @@ export type UserInfo = {
   shop_id: number | null;
   /** 所属店铺名称 */
   shop_name: string | null;
+  /** 店铺 Logo 图片地址 */
+  shop_logo: string | null;
   status: 0 | 1;
 };
 

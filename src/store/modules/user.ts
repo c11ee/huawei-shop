@@ -99,7 +99,7 @@ export const useUserStore = defineStore("pure-user", {
       return new Promise<UserInfo>((resolve, reject) => {
         getUserInfo()
           .then(data => {
-            this.SET_AVATAR("");
+            this.SET_AVATAR(data.data.shop_logo ?? "");
             this.SET_USERNAME(data.data.username);
             this.SET_NICKNAME(data.data.shop_name ?? data.data.username);
             this.SET_USERINFO(data.data);
