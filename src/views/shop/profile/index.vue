@@ -7,14 +7,14 @@
     </el-card>
 
     <el-card v-loading="loading" shadow="never" class="flex-1 min-h-0">
-      <!-- 没有 shop.user.update 权限时仅可查看，不能编辑 -->
+      <!-- 没有 shop.user.updateProfile 权限时仅可查看，不能编辑 -->
       <el-alert
         v-if="!canEdit"
-        title="当前账号没有编辑权限，仅可查看个人信息"
+        title="当前账号没有编辑个人信息权限，仅可查看"
         type="info"
         :closable="false"
         show-icon
-        class="mb-4 max-w-[480px]"
+        class="!mb-4 max-w-[480px]"
       />
 
       <el-form
@@ -70,7 +70,7 @@
 import { ref, reactive, computed, onMounted } from "vue";
 import { ElMessage } from "element-plus";
 import type { FormInstance, FormRules } from "element-plus";
-import { getUserInfo, updateStaff, type StaffPayload } from "@/api/user";
+import { getUserInfo, updateProfile, type ProfilePayload } from "@/api/user";
 import { useUserStoreHook } from "@/store/modules/user";
 import { hasPerms } from "@/utils/auth.js";
 
@@ -84,15 +84,8 @@ const formRef = ref<FormInstance>();
 const loading = ref(false);
 const saving = ref(false);
 
-// 是否可编辑：沿用员工编辑接口的 shop.user.update 权限判断
-const canEdit = computed(() => hasPerms("shop.user.update"));
-
-/** 编辑接口必传但个人信息页不修改的字段（登录者 id / 角色 / 状态） */
-const extraData = reactive({
-  id: 0,
-  role_id: 0,
-  status: 1 as 0 | 1
-});
+// 是否可编辑：走个人信息专用接口的 shop.user.updateProfile 权限判断
+const canEdit = computed(() => hasPerms("shop.user.updateProfile"));
 
 const formData = reactive({
   shop_name: "",
@@ -131,9 +124,6 @@ const fetchProfile = async () => {
   try {
     const res = await getUserInfo();
     if (res.code === 200) {
-      extraData.id = res.data.id;
-      extraData.role_id = res.data.role_id ?? 0;
-      extraData.status = res.data.status ?? 1;
       formData.shop_name = res.data.shop_name ?? "";
       formData.username = res.data.username ?? "";
       formData.contact_phone = res.data.contact_phone ?? "";
@@ -145,16 +135,14 @@ const fetchProfile = async () => {
   }
 };
 
-/** 保存个人信息（复用员工编辑接口） */
+/** 保存个人信息（走个人信息专用接口） */
 const handleSave = async () => {
   const valid = await formRef.value?.validate().catch(() => false);
   if (!valid) return;
 
-  const payload: StaffPayload = {
+  const payload: ProfilePayload = {
     username: formData.username.trim(),
-    contact_phone: formData.contact_phone.trim(),
-    role_id: extraData.role_id,
-    status: extraData.status
+    contact_phone: formData.contact_phone.trim()
   };
   // 未填写新密码时不提交该字段，后端保持原密码不变
   if (formData.password) {
@@ -163,7 +151,7 @@ const handleSave = async () => {
 
   saving.value = true;
   try {
-    const res = await updateStaff(extraData.id, payload);
+    const res = await updateProfile(payload);
     if (res.code === 200) {
       ElMessage.success(res.msg || "保存成功");
       formData.password = "";

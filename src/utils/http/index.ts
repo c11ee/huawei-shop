@@ -143,6 +143,12 @@ class PureHttp {
         switch (data.code) {
           case 200:
             return data;
+          // 账号被禁用 / 店铺被封禁：提示后端文案后强制登出，不尝试刷新 Token
+          case 423: {
+            ElMessage.error(data.msg);
+            useUserStoreHook().logOut();
+            return Promise.reject(data);
+          }
           case 401: {
             // 兜底路径：主动刷新未覆盖到（时钟偏差、服务端提前失效等）时，
             // 刷新`token`的接口本身返回`401`，或重试后仍为`401`，直接退出登录

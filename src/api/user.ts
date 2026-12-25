@@ -57,11 +57,19 @@ export const updateStaffStatus = (ids: string, status: 0 | 1) => {
 export type StaffPayload = {
   username: string;
   contact_phone: string;
-  /** 角色 ID，必须是当前店铺下的角色 */
-  role_id: number;
+  /** 角色 ID 列表，多个用英文逗号分隔，必须都属于当前店铺 */
+  role_ids: string;
   /** 登录密码，新增必填，修改时可不传表示不修改 */
   password?: string;
   status: 0 | 1;
+};
+
+/** 个人信息修改请求数据 */
+export type ProfilePayload = {
+  username: string;
+  contact_phone: string;
+  /** 新密码，不传表示不修改 */
+  password?: string;
 };
 
 /** 新增员工 */
@@ -72,6 +80,13 @@ export const createStaff = (data: StaffPayload) => {
 /** 修改员工 */
 export const updateStaff = (id: number, data: StaffPayload) => {
   return http.request<ApiResponse<[]>>("put", `/shop/v1/user/${id}`, {
+    data
+  });
+};
+
+/** 修改当前登录账号个人信息 */
+export const updateProfile = (data: ProfilePayload) => {
+  return http.request<ApiResponse<[]>>("put", "/shop/v1/user/profile", {
     data
   });
 };

@@ -56,13 +56,11 @@ export type ShopStaff = {
   id: number;
   /** 父级账号 ID：NULL 表示主账号 */
   parent_id: number | null;
-  /** 所属角色 ID */
-  role_id: number;
-  /** 所属角色信息（列表接口预加载） */
-  role: {
+  /** 所属角色列表（spatie 角色关联，列表接口预加载，无角色时为空数组） */
+  roles: {
     id: number;
     name: string;
-  } | null;
+  }[];
   username: string;
   /** 联系电话，用于重置密码 */
   contact_phone: string;

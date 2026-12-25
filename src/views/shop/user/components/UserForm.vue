@@ -22,9 +22,10 @@
       />
     </el-form-item>
 
-    <el-form-item label="角色" prop="role_id">
+    <el-form-item label="角色" prop="role_ids">
       <el-select
-        v-model="formData.role_id"
+        v-model="formData.role_ids"
+        multiple
         :loading="roleLoading"
         placeholder="请选择角色"
         class="w-full!"
@@ -91,7 +92,7 @@ const formData = reactive({
   id: props.row?.id ?? undefined,
   username: props.row?.username ?? "",
   contact_phone: props.row?.contact_phone ?? "",
-  role_id: props.row?.role_id ?? undefined,
+  role_ids: props.row?.roles?.map(role => role.id) ?? [],
   password: "",
   status: (props.row?.status ?? 1) as 0 | 1
 });
@@ -120,7 +121,9 @@ const rules: FormRules = {
     { required: true, message: "请输入联系电话", trigger: "blur" },
     { pattern: PHONE_REGEX, message: "请输入正确的手机号", trigger: "blur" }
   ],
-  role_id: [{ required: true, message: "请选择角色", trigger: "change" }],
+  role_ids: [
+    { type: "array", required: true, message: "请选择角色", trigger: "change" }
+  ],
   password: [{ validator: validatePassword, trigger: "blur" }]
 };
 
@@ -153,7 +156,7 @@ const getFormData = async () => {
   const payload: StaffPayload = {
     username: formData.username.trim(),
     contact_phone: formData.contact_phone.trim(),
-    role_id: formData.role_id as number,
+    role_ids: formData.role_ids.join(","),
     status: formData.status
   };
   // 编辑时不填密码则不提交该字段，后端保持原密码不变

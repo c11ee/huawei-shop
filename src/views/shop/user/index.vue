@@ -33,8 +33,8 @@
               :pagination="listParams"
               @pagination-change="handlePaginationChange"
             >
-              <template #role-default="{ row }">
-                {{ row.role?.name || "-" }}
+              <template #roles-default="{ row }">
+                {{ row.roles?.map(role => role.name).join("、") || "-" }}
               </template>
 
               <template #status-default="{ row }">
@@ -107,10 +107,10 @@ const COLUMNS_CONFIG: any[] = [
   { field: "username", title: "登录账号", minWidth: 150 },
   { field: "contact_phone", title: "联系电话", width: 140 },
   {
-    field: "role",
+    field: "roles",
     title: "角色",
-    width: 140,
-    slots: { default: "role-default" }
+    width: 160,
+    slots: { default: "roles-default" }
   },
   {
     field: "status",
