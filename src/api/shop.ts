@@ -8,8 +8,11 @@ export type AreaOption = {
   name: string;
 };
 
-/** 编辑店铺信息请求数据 */
-export type ShopInfoPayload = Omit<ShopInfo, "id">;
+/** 编辑店铺信息请求数据（店铺状态与封禁信息不可由商家端编辑） */
+export type ShopInfoPayload = Omit<
+  ShopInfo,
+  "id" | "status" | "ban_reason" | "banned_at"
+>;
 
 /** 查看当前登录账号所属店铺信息 */
 export const getShopInfo = () => {

@@ -1,4 +1,4 @@
-import { Timestamped } from "./common";
+import type { Timestamped } from "./common";
 
 export type TokenResult = {
   /** 短期 token */
@@ -32,6 +32,12 @@ export type ShopInfo = {
   address: string;
   /** 店铺联系电话 */
   contact_phone: string;
+  /** 店铺状态：0=禁用 1=正常 2=封禁 */
+  status: 0 | 1 | 2;
+  /** 封禁原因，未封禁为 null */
+  ban_reason: string | null;
+  /** 封禁时间，未封禁为 null */
+  banned_at: string | null;
 };
 
 /** 当前登录的商家账号信息 */

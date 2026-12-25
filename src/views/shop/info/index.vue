@@ -11,6 +11,21 @@
       shadow="never"
       class="flex-1 min-h-0 overflow-y-auto"
     >
+      <!-- 店铺被封禁时优先展示封禁信息 -->
+      <el-alert
+        v-if="shopStatus === 2"
+        title="店铺已被封禁"
+        type="error"
+        :closable="false"
+        show-icon
+        class="!mb-4 max-w-[600px]"
+      >
+        <div class="text-sm leading-6">
+          <div>封禁原因：{{ banInfo.ban_reason || "-" }}</div>
+          <div>封禁时间：{{ banInfo.banned_at || "-" }}</div>
+        </div>
+      </el-alert>
+
       <!-- 没有 shop.update 权限时仅可查看，不能编辑 -->
       <el-alert
         v-if="!canEdit"
@@ -123,6 +138,13 @@ const saving = ref(false);
 // 是否可编辑：沿用店铺编辑接口的 shop.update 权限判断
 const canEdit = computed(() => hasPerms("shop.update"));
 
+// 店铺状态与封禁信息（status=2 封禁时展示）
+const shopStatus = ref<0 | 1 | 2>(1);
+const banInfo = reactive({
+  ban_reason: "",
+  banned_at: ""
+});
+
 const formData = reactive({
   shop_name: "",
   shop_intro: "",
@@ -203,6 +225,9 @@ const fetchShopInfo = async () => {
     ].filter(id => id > 0);
     formData.address = shop.address ?? "";
     formData.contact_phone = shop.contact_phone ?? "";
+    shopStatus.value = shop.status ?? 1;
+    banInfo.ban_reason = shop.ban_reason ?? "";
+    banInfo.banned_at = shop.banned_at ?? "";
   } catch (error) {
     console.error("获取店铺信息失败:", error);
   }
