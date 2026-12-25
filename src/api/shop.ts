@@ -13,12 +13,12 @@ export type ShopInfoPayload = Omit<ShopInfo, "id">;
 
 /** 查看当前登录账号所属店铺信息 */
 export const getShopInfo = () => {
-  return http.request<ApiResponse<ShopInfo>>("get", "/shop/v1/shop");
+  return http.request<ApiResponse<ShopInfo>>("get", "/shop/v1/");
 };
 
 /** 编辑当前登录账号所属店铺信息 */
 export const updateShopInfo = (data: ShopInfoPayload) => {
-  return http.request<ApiResponse<ShopInfo>>("put", "/shop/v1/shop", { data });
+  return http.request<ApiResponse<ShopInfo>>("put", "/shop/v1/", { data });
 };
 
 /** 获取指定父级下的地区列表（省/市/区县/乡镇，公共接口，上级传 0） */
